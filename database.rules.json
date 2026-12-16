@@ -5,7 +5,7 @@
     "rooms": {
       "$room": {
         ".read": "auth != null",
-        ".write": "auth != null && (data.child('players/a').val() == auth.uid || data.child('players/b').val() == auth.uid || newData.child('players/a').val() == auth.uid || newData.child('players/b').val() == auth.uid)"
+        ".write": "auth != null && (!data.exists() || data.child('players/a').val() == auth.uid || data.child('players/b').val() == auth.uid || newData.child('players/a').val() == auth.uid || newData.child('players/b').val() == auth.uid)"
       }
     }
   }
